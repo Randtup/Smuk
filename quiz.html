@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎪 Smukfest Pubquiz</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                    url('https://www.smukfest.dk/media/k2rjiz0z/festivalpladsen.jpg?center=0.5,0.5&mode=crop&width=1600&height=900&rnd=133343452104100000') no-repeat center center fixed;
+        background-size: cover;
+        color: #fff;
+        margin: 0; 
+        padding: 20px;
+    }
+    .quiz-container { 
+        max-width: 900px; 
+        margin: auto; 
+        background-color: rgba(0, 0, 0, 0.6); 
+        padding: 20px; 
+        border-radius: 12px; 
+    }
+    h1 { 
+        text-align: center; 
+        color: #ffcc00;
+        font-size: 2em;
+    }
+    .question { font-size: 1.1em; margin-top: 20px; }
+    input[type=text] { width: 100%; padding: 8px; font-size: 1em; margin-top: 5px; }
+    button { 
+        background-color: #ff4747; 
+        color: white; 
+        padding: 15px 30px; 
+        border: none; 
+        cursor: pointer; 
+        font-size: 1.2em; 
+        margin-top: 20px;
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+        border-radius: 8px;
+    }
+    button:hover { background-color: #e63e3e; }
+    .result.correct { color: lightgreen; }
+    .result.wrong { color: red; }
+    .summary { margin-top: 20px; font-size: 1.5em; text-align: center; }
+</style>
+</head>
+<body>
+<div class="quiz-container">
+    <h1>🎪 Smukfest Pubquiz</h1>
+    <div id="quiz-questions"></div>
+    <button onclick="checkAnswers()">Se resultat</button>
+    <div id="results"></div>
+</div>
+<script>
+    const questions = ["Hvornår blev Skanderborg Festival afholdt første gang (år)?", "Hvor mange deltagere var der ved den første festival i 1980 (ca.)?", "Fra hvilket år begyndte man konsekvent at kalde festivalen 'Smukfest'?", "Hvad er festivalens maksimale daglige antal gæster i nyere tid (ca.)?", "Hvor mange frivillige arbejdede på Smukfest i 2023 (ca.)?", "Hvor mange fadølshaner opsættes ca. hvert år?", "Hvor meget øl blev solgt i 2019 (liter, ca.)?", "Hvor mange kilometer kabel lægges ud på festivalområdet (ca.)?", "Hvornår optrådte Prince på Bøgescenen (dato)?", "Hvornår blev Sherwood-scenen en del af hovedprogrammet (år)?", "Hvilken bar har rekorden for flest solgte fadøl på én dag?", "Smukfest omtales som 'byen på størrelse med ...' – hvilken by nævnes?", "Hvor mange medhjælpere (inkl. frivillige) var der i 2023 (ca.)?", "Hvilken bæredygtig innovation blev indført i 2024?", "Hvilken sætning beskriver festivalens afhængighed af frivillige?", "Hvad koster det første køb af et cirkulært krus?", "Hvilket år blev Smukfest officielt certificeret som en grøn festival?", "Hvilken andel af Smukfests driftsudgifter går direkte til kunstnerhonorarer (ca.)?", "Hvilket område på Smukfest er kendt for sin magiske nattefest og lysshow i skoven?", "Hvor mange frivillige udgør Smukcrew ifølge smukfest.dk (ca.)?"];
+    const correctAnswers = [["1980"], ["600"], ["2009"], ["60000"], ["17000"], ["850"], ["650000"], ["52"], ["7. august 2013", "7 august 2013"], ["2011"], ["stjernebaren"], ["fredericia"], ["18000"], ["cirkulære krus", "genbrugskrus"], ["ingen smukcrew, ingen smukfest"], ["5", "5 kr", "5 kroner"], ["2015"], ["50", "50%", "50 procent"], ["sherwood"], ["18000"]];
+    const container = document.getElementById('quiz-questions');
+
+    questions.forEach((q, i) => {
+        container.innerHTML += `<div class='question'><strong>${i+1}. ${q}</strong><br>
+                                <input type='text' id='answer-${i}' placeholder='Skriv dit svar...'></div>`;
+    });
+
+    function checkAnswers() {
+        let html = '<h2>Resultater:</h2><ol>';
+        let correctCount = 0;
+        questions.forEach((q, i) => {
+            const userAnswer = (document.getElementById('answer-'+i).value || '').trim().toLowerCase();
+            const correctList = correctAnswers[i];
+            const isCorrect = correctList.includes(userAnswer);
+            if (isCorrect) correctCount++;
+            html += `<li><strong>${q}</strong><br>
+                     Dit svar: <span class='${isCorrect ? 'result correct' : 'result wrong'}'>${userAnswer || '(intet svar)'} </span><br>
+                     Rigtigt svar: <span class='result correct'>${correctList[0]}</span></li><br>`;
+        });
+        html += '</ol>';
+        html += `<div class='summary'>✅ Rigtige svar: ${correctCount} / ${questions.length} | ❌ Forkerte svar: ${questions.length - correctCount}</div>`;
+        document.getElementById('results').innerHTML = html;
+        window.scrollTo(0, document.body.scrollHeight);
+    }
+</script>
+
+    <div style="text-align:center; margin-top:30px;">
+        <a href="campos_open.html" style="padding:15px 25px; background:#28a745; color:#fff; text-decoration:none; border-radius:8px; font-size:1.2em;">Klar til næste runde</a>
+    </div>
+
+</body>
+</html>

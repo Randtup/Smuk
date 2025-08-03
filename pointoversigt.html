@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pointoversigt</title>
+<style>
+    table {width: 80%%; margin: 20px auto; border-collapse: collapse;}
+    th, td {border: 1px solid #fff; padding: 10px; text-align: center;}
+    input {width: 80px; text-align: center;}
+</style>
+<script>
+function updateTotal() {
+    let total = 0;
+    for (let i=1; i<=4; i++) {
+        let val = parseInt(document.getElementById('p'+i).value) || 0;
+        localStorage.setItem('point'+i, val);
+        total += val;
+    }
+    document.getElementById('total').innerText = total;
+    localStorage.setItem('total', total);
+}
+</script>
+</head>
+<body style="background-color:#111; color:#fff; text-align:center; padding:20px;">
+    <h1>Pointoversigt</h1>
+    <table>
+        <tr><th>Disciplin</th><th>Point</th></tr>
+        <tr><td>1</td><td><input type="number" id="p1" oninput="updateTotal()"></td></tr>
+        <tr><td>2</td><td><input type="number" id="p2" oninput="updateTotal()"></td></tr>
+        <tr><td>3</td><td><input type="number" id="p3" oninput="updateTotal()"></td></tr>
+        <tr><td>4</td><td><input type="number" id="p4" oninput="updateTotal()"></td></tr>
+        <tr><th>Total</th><th id="total">0</th></tr>
+    </table>
+    <div style="margin-top:20px;">
+        <a href="musikbanko.html" style="padding:15px 25px; background:#28a745; color:#fff; text-decoration:none; border-radius:8px; font-size:1.2em;">Videre til Musikbanko</a>
+    </div>
+</body>
+</html>
